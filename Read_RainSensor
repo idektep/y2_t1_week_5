@@ -1,0 +1,18 @@
+const int rainPin = 34; // อ่านค่าระดับฝนจากเซนเซอร์จำลองที่ขา GPIO34
+
+void setup() {
+  Serial.begin(9600); // เปิด Serial Monitor ที่ 9600 baud
+  analogReadResolution(12); // ค่า ADC ของ ESP32 อยู่ระหว่าง 0 ถึง 4095
+}
+
+void loop() {
+  int sensorValue = analogRead(rainPin); // อ่านค่าจากเซนเซอร์
+  int rainPercent = sensorValue * 100 / 4095; // แปลงเป็นเปอร์เซ็นต์ 0-100
+
+  Serial.print("RawValue: ");
+  Serial.println(______);
+  Serial.print("Rain: ");
+  Serial.println(______);
+  
+  delay(3000); // รอ 3 วินาทีก่อนอ่านอีกครั้ง
+}
